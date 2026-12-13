@@ -1,0 +1,10 @@
+node_modules/
+.netlify/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/

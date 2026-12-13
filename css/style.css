@@ -1,0 +1,407 @@
+/* Quiz Relâmpago — mobile-first, sem frameworks. */
+
+:root {
+  --bg: #f3f0ff;
+  --bg-accent: #e4ddff;
+  --surface: #ffffff;
+  --text: #1d1a2e;
+  --text-muted: #4a4560;
+  --primary: #4b2bd6;
+  --primary-hover: #3a1fb0;
+  --on-primary: #ffffff;
+  --border: #6c63a8;
+  --spark: #ffc83d;
+  --ok: #1b6e35;
+  --ok-bg: #e3f4e8;
+  --bad: #b3261e;
+  --bad-bg: #fdeceb;
+  --warn: #8a4b00;
+  --focus: #1d1a2e;
+  --radius: 0.875rem;
+  --shadow: 0 0.5rem 1.5rem rgb(40 20 120 / 0.12);
+  --anim: 200ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-accent) 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Cartão principal ---------- */
+
+.card {
+  width: 100%;
+  max-width: 40rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+h1::before {
+  content: "⚡";
+  margin-right: 0.35rem;
+  color: var(--spark);
+  text-shadow: 0 0 1px var(--warn);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h1.brand {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+h1:focus-visible,
+h2:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* ---------- Botões ---------- */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem; /* 44 px */
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  transition: background-color var(--anim), transform var(--anim);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  background: #d9d5ea;
+  border-color: #8f89aa;
+  color: #3e3a52;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Ecrã inicial ---------- */
+
+.rules {
+  color: var(--text-muted);
+}
+
+.relaxed {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.relaxed input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.error {
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--bad-bg);
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* ---------- Ecrã de pergunta ---------- */
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.q-progress-label,
+.timer {
+  margin: 0;
+  font-weight: 700;
+}
+
+.q-progress-label {
+  color: var(--text-muted);
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.timer.is-urgent {
+  color: var(--bad);
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-accent);
+  accent-color: var(--primary);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--bg-accent);
+}
+
+progress::-webkit-progress-value {
+  background: var(--primary);
+}
+
+progress::-moz-progress-bar {
+  background: var(--primary);
+}
+
+.timer-bar {
+  height: 0.375rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  background: var(--bg-accent);
+  overflow: hidden;
+}
+
+.timer-bar > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--spark);
+  transform-origin: left center;
+  transition: transform 250ms linear;
+}
+
+.timer-bar.is-urgent > span {
+  background: var(--bad);
+}
+
+.options {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  transition: background-color var(--anim), border-color var(--anim);
+}
+
+.option:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--primary);
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.option.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.option.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.badge {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.is-correct .badge {
+  color: var(--ok);
+}
+
+.is-wrong .badge {
+  color: var(--bad);
+}
+
+.feedback {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.feedback.is-correct {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.feedback.is-wrong {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+/* ---------- Ecrã final ---------- */
+
+.result {
+  text-align: center;
+}
+
+.score {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.hits {
+  font-size: 1.25rem;
+}
+
+.mode-note {
+  color: var(--text-muted);
+}
+
+/* ---------- Ecrãs maiores ---------- */
+
+@media (min-width: 48em) {
+  body {
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .card {
+    padding: 2rem 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    width: auto;
+    min-width: 12rem;
+  }
+
+  .result .btn {
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

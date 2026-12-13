@@ -14,6 +14,9 @@ Todos os textos em português de Portugal. "N" = pontos; "X" = texto da opção 
 
 ## Ecrã de pergunta (`screen: "question"`)
 
+Todos os ecrãs de pergunta e o ecrã final começam com um `h1` discreto "Quiz Relâmpago" (um `h1`
+por página visível); o foco continua a ir para o `h2` indicado.
+
 | Elemento | Conteúdo / comportamento |
 |---|---|
 | Progresso | "Pergunta X/8" + barra de progresso (`<progress>` com rótulo) |

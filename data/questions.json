@@ -1,0 +1,432 @@
+[
+  {
+    "id": "q01",
+    "text": "Qual é o rio mais longo da Península Ibérica?",
+    "options": [
+      "Douro",
+      "Ebro",
+      "Guadiana",
+      "Tejo"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "q02",
+    "text": "Qual é a capital da Austrália?",
+    "options": [
+      "Sydney",
+      "Melbourne",
+      "Camberra",
+      "Perth"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q03",
+    "text": "Quantos lados tem um hexágono?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q04",
+    "text": "Qual é o planeta mais próximo do Sol?",
+    "options": [
+      "Vénus",
+      "Mercúrio",
+      "Marte"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q05",
+    "text": "Quem pintou a Mona Lisa?",
+    "options": [
+      "Leonardo da Vinci",
+      "Miguel Ângelo",
+      "Rafael",
+      "Ticiano"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "q06",
+    "text": "Qual é o símbolo químico do ouro?",
+    "options": [
+      "Ag",
+      "Go",
+      "Or",
+      "Au"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "q07",
+    "text": "Em que ano chegou Vasco da Gama à Índia?",
+    "options": [
+      "1415",
+      "1492",
+      "1498",
+      "1500"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q08",
+    "text": "Qual é o maior oceano da Terra?",
+    "options": [
+      "Atlântico",
+      "Índico",
+      "Pacífico",
+      "Ártico"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q09",
+    "text": "Quem escreveu \"Os Lusíadas\"?",
+    "options": [
+      "Fernando Pessoa",
+      "Luís de Camões",
+      "Eça de Queirós"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q10",
+    "text": "Qual é o maior planeta do Sistema Solar?",
+    "options": [
+      "Saturno",
+      "Júpiter",
+      "Neptuno",
+      "Terra"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q11",
+    "text": "Qual é a fórmula química da água?",
+    "options": [
+      "CO2",
+      "H2O",
+      "O2",
+      "NaCl"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q12",
+    "text": "Qual é a língua oficial do Brasil?",
+    "options": [
+      "Português",
+      "Espanhol",
+      "Francês"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "q13",
+    "text": "Quantos ossos tem o corpo humano adulto?",
+    "options": [
+      "186",
+      "206",
+      "226",
+      "246"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q14",
+    "text": "Qual é o animal terrestre mais rápido?",
+    "options": [
+      "Leão",
+      "Antílope",
+      "Cavalo",
+      "Chita"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "q15",
+    "text": "Qual é a moeda do Japão?",
+    "options": [
+      "Yuan",
+      "Iene",
+      "Won",
+      "Rupia"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q16",
+    "text": "Quem formulou a teoria da relatividade?",
+    "options": [
+      "Isaac Newton",
+      "Galileu Galilei",
+      "Albert Einstein",
+      "Niels Bohr"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q17",
+    "text": "Em que continente fica o Egito?",
+    "options": [
+      "África",
+      "Ásia",
+      "Europa"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "q18",
+    "text": "Qual é a capital da Região Autónoma da Madeira?",
+    "options": [
+      "Ponta Delgada",
+      "Funchal",
+      "Angra do Heroísmo",
+      "Horta"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q19",
+    "text": "Quantos minutos tem um dia?",
+    "options": [
+      "1240",
+      "1340",
+      "1440",
+      "1540"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q20",
+    "text": "Que gás as plantas absorvem do ar durante a fotossíntese?",
+    "options": [
+      "Oxigénio",
+      "Azoto",
+      "Dióxido de carbono"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q21",
+    "text": "Qual é a montanha mais alta do mundo?",
+    "options": [
+      "K2",
+      "Monte Branco",
+      "Kilimanjaro",
+      "Evereste"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "q22",
+    "text": "Quem compôs \"As Quatro Estações\"?",
+    "options": [
+      "Mozart",
+      "Bach",
+      "Vivaldi",
+      "Beethoven"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q23",
+    "text": "Qual é o ponto mais alto de Portugal?",
+    "options": [
+      "Torre, na Serra da Estrela",
+      "Montanha do Pico, nos Açores",
+      "Pico Ruivo, na Madeira"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q24",
+    "text": "Quantos jogadores de cada equipa estão em campo num jogo de futebol?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q25",
+    "text": "Que órgão bombeia o sangue pelo corpo humano?",
+    "options": [
+      "Fígado",
+      "Pulmão",
+      "Coração",
+      "Rim"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q26",
+    "text": "Qual é a capital do Canadá?",
+    "options": [
+      "Toronto",
+      "Vancouver",
+      "Montreal",
+      "Otava"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "q27",
+    "text": "Quem escreveu \"Dom Quixote\"?",
+    "options": [
+      "Miguel de Cervantes",
+      "Lope de Vega",
+      "Federico García Lorca"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "q28",
+    "text": "Em que ano aconteceu a Revolução dos Cravos?",
+    "options": [
+      "1910",
+      "1926",
+      "1974",
+      "1986"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q29",
+    "text": "Qual é, aproximadamente, a velocidade da luz no vácuo?",
+    "options": [
+      "3 000 km/s",
+      "30 000 km/s",
+      "300 000 km/s",
+      "3 000 000 km/s"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q30",
+    "text": "Qual é o maior deserto quente do mundo?",
+    "options": [
+      "Saara",
+      "Gobi",
+      "Kalahari",
+      "Atacama"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "q31",
+    "text": "Quantas cordas tem uma guitarra clássica?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q32",
+    "text": "Que metal é líquido à temperatura ambiente?",
+    "options": [
+      "Chumbo",
+      "Mercúrio",
+      "Estanho",
+      "Alumínio"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q33",
+    "text": "Que país tem a forma de uma bota?",
+    "options": [
+      "Grécia",
+      "Espanha",
+      "Itália"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q34",
+    "text": "Quem foi o primeiro ser humano a pisar a Lua?",
+    "options": [
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "Buzz Aldrin"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q35",
+    "text": "Quanto mede a soma dos ângulos internos de um triângulo?",
+    "options": [
+      "90 graus",
+      "180 graus",
+      "270 graus",
+      "360 graus"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q36",
+    "text": "Que instrumento mede a pressão atmosférica?",
+    "options": [
+      "Termómetro",
+      "Anemómetro",
+      "Higrómetro",
+      "Barómetro"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "q37",
+    "text": "Que cidade portuguesa é conhecida como \"Cidade Invicta\"?",
+    "options": [
+      "Lisboa",
+      "Coimbra",
+      "Porto",
+      "Braga"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "q38",
+    "text": "Em que país ficam as pirâmides de Gizé?",
+    "options": [
+      "Egito",
+      "México",
+      "Peru"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "q39",
+    "text": "Qual é o maior animal do mundo?",
+    "options": [
+      "Elefante-africano",
+      "Baleia-azul",
+      "Tubarão-baleia",
+      "Cachalote"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "q40",
+    "text": "Qual é o gás mais abundante na atmosfera terrestre?",
+    "options": [
+      "Oxigénio",
+      "Árgon",
+      "Azoto",
+      "Dióxido de carbono"
+    ],
+    "answer": 2
+  }
+]
