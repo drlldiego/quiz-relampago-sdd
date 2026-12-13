@@ -33,6 +33,9 @@ para Netlify."
 - Q: Deve haver no ecrã inicial uma opção de acessibilidade para jogar com menos pressão de tempo
   e, se sim, o que deve desligar? → A: Opção "Modo sem pressa": desliga o temporizador de 15 s e o
   avanço automático; nesse modo cada resposta certa vale 100 pontos fixos, sem bónus de rapidez.
+- Q: Depois de terminar uma ronda, como pode o utilizador mudar de modo sem recarregar a página?
+  → A: O ecrã final tem também um botão "Voltar ao início" que mostra o ecrã inicial, onde se
+  pode ativar ou desativar o "Modo sem pressa" antes de começar nova ronda.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -75,7 +78,8 @@ uma deixada a esgotar o tempo) e confirmar feedback, progresso e temporizador em
 
 Depois da última pergunta, o utilizador vê um ecrã final com a pontuação em pontos (que premeia
 as respostas certas dadas mais depressa), quantas respostas acertou em relação ao total (p. ex.
-"Acertaste 6 de 8") e um botão "Recomeçar" que inicia uma nova ronda do zero.
+"Acertaste 6 de 8"), um botão "Recomeçar" que inicia uma nova ronda do zero e um botão "Voltar
+ao início" que regressa ao ecrã inicial para, por exemplo, mudar de modo.
 
 **Why this priority**: fecha o ciclo de jogo e dá o incentivo para voltar a jogar; depende da P1.
 
@@ -96,6 +100,9 @@ pontuação 0.
 4. **Given** o ecrã final, **When** o utilizador carrega em "Recomeçar", **Then** começa uma nova
    ronda na pergunta 1, com pontuação a 0, progresso "1/8", temporizador em 15 segundos e nova
    ordem aleatória de perguntas e opções.
+5. **Given** o ecrã final de uma ronda no modo normal, **When** o utilizador carrega em "Voltar ao
+   início", ativa "Modo sem pressa" e carrega em "Começar", **Then** começa uma nova ronda sem
+   temporizador e com 100 pontos por resposta certa.
 
 ---
 
@@ -204,6 +211,8 @@ ronda apenas com teclado e leitor de ecrã ativo.
   não mostrar nem aplicar o temporizador (nenhuma pergunta termina por tempo esgotado); não avançar
   automaticamente após o feedback (só com "Seguinte"/"Ver resultado"); atribuir 100 pontos fixos
   por resposta certa e 0 por errada (máximo 800 pontos). Todas as restantes regras mantêm-se.
+- **FR-021**: O ecrã final MUST ter também um botão "Voltar ao início" que mostra o ecrã inicial,
+  com a opção "Modo sem pressa" no estado usado na ronda terminada e alterável antes de "Começar".
 
 ### Key Entities
 
@@ -245,9 +254,9 @@ ronda apenas com teclado e leitor de ecrã ativo.
   ao fim de 3 segundos de feedback, com botão "Seguinte" para avançar mais cedo (FR-009), para
   manter o ritmo "relâmpago". O "Modo sem pressa" (FR-020) desliga ambos, cumprindo o critério
   WCAG 2.2.1 (o utilizador pode desativar os limites de tempo) e o princípio IV da constituição.
-- O "Modo sem pressa" só se escolhe no ecrã inicial; para mudar de modo, o utilizador recarrega a
-  página (volta ao ecrã inicial, FR-018). As pontuações dos dois modos não são comparáveis e o
-  ecrã final indica o modo.
+- O "Modo sem pressa" só se escolhe no ecrã inicial; para mudar de modo depois de uma ronda, o
+  utilizador usa "Voltar ao início" no ecrã final (FR-021). As pontuações dos dois modos não são
+  comparáveis e o ecrã final indica o modo.
 - No modo normal a pontuação premeia a rapidez (FR-019); não há penalização por respostas erradas.
 - A aplicação não precisa de funcionar offline nem de ser instalável.
 - Fora do âmbito: backend, contas ou login, rankings, guardar resultados entre sessões, várias

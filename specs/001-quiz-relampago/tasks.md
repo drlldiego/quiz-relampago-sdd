@@ -130,6 +130,16 @@ testar cada uma de forma independente.
 
 ---
 
+## Phase 7: Alteração pedida após a implementação (FR-021)
+
+**Purpose**: Poder voltar ao ecrã inicial a partir do ecrã final para mudar de modo
+
+- [X] T034 [US2] Acrescentar a `renderResult()` em `js/app.js` o botão secundário "Voltar ao início" (`contracts/ui.md`, ecrã final): limpa temporizadores, muda `AppState.screen` (`data-model.md`) para `"start"` e renderiza o ecrã inicial com o foco no título e a checkbox no valor de `AppState.relaxed`
+- [X] T035 [P] [US2] Estilos em `css/style.css` para o botão secundário e para o grupo de ações do ecrã final
+- [X] T036 [US2] Validar no browser: terminar ronda no modo normal → "Voltar ao início" → ativar "Modo sem pressa" → "Começar" → ronda sem temporizador (spec, História 2, cenário 5)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

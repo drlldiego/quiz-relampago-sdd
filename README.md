@@ -13,7 +13,8 @@ Desenvolvido com [Spec Kit](https://github.com/github/spec-kit) (Spec-Driven Dev
 - Tens **15 segundos** por pergunta. Se o tempo acabar, conta como errada.
 - Depois de responder vês logo se acertaste e qual era a resposta certa. O jogo avança sozinho
   ao fim de 3 segundos, ou carregas em **Seguinte**.
-- No fim vês a pontuação e quantas acertaste, e podes **Recomeçar**.
+- No fim vês a pontuação e quantas acertaste, e podes **Recomeçar** (mesmo modo) ou **Voltar ao
+  início** para mudar de modo.
 
 ### Pontuação
 

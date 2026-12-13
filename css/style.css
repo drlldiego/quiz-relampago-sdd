@@ -369,6 +369,20 @@ progress::-moz-progress-bar {
   color: var(--text-muted);
 }
 
+.actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg);
+}
+
 /* ---------- Ecrãs maiores ---------- */
 
 @media (min-width: 48em) {
@@ -390,8 +404,10 @@ progress::-moz-progress-bar {
     min-width: 12rem;
   }
 
-  .result .btn {
-    margin-inline: auto;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 

@@ -36,7 +36,8 @@ por página visível); o foco continua a ir para o `h2` indicado.
 | Pontuação | "N pontos" |
 | Acertos | "Acertaste C de 8" |
 | Indicação de modo | "Jogado em modo sem pressa" (só nesse modo) |
-| Botão | "Recomeçar" — nova ronda imediata, mesmo modo |
+| Botão principal | "Recomeçar" — nova ronda imediata, mesmo modo |
+| Botão secundário | "Voltar ao início" — mostra o ecrã inicial (foco no título), com "Modo sem pressa" no estado da ronda terminada (FR-021) |
 
 ## Anúncios (região `role="status"`)
 

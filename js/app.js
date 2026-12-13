@@ -202,6 +202,12 @@ function renderResult() {
   const round = state.round;
   const title = el('h2', { id: 'result-title', tabindex: '-1', text: 'Resultado' });
   const restart = el('button', { type: 'button', class: 'btn', text: 'Recomeçar', onclick: restartRound });
+  const home = el('button', {
+    type: 'button',
+    class: 'btn btn-secondary',
+    text: 'Voltar ao início',
+    onclick: goHome,
+  });
 
   screens.result.replaceChildren(
     el('h1', { class: 'brand', text: 'Quiz Relâmpago' }),
@@ -213,11 +219,11 @@ function renderResult() {
         text: `Acertaste ${correctCount(round)} de ${round.questions.length}`,
       }),
       round.relaxed ? el('p', { class: 'mode-note', text: 'Jogado em modo sem pressa' }) : null,
-      restart,
+      el('div', { class: 'actions' }, [restart, home]),
     ]),
   );
 
-  ui = { restart };
+  ui = { restart, home };
   showScreen('result', title);
 }
 
@@ -267,6 +273,15 @@ function restartRound(event) {
   clearTimers();
   state.round = createRound(state.bank, { relaxed: state.round.relaxed });
   state.screen = 'question';
+  render();
+}
+
+function goHome() {
+  clearTimers();
+  // A checkbox do ecrã inicial reflete o modo da ronda terminada (FR-021).
+  state.relaxed = state.round.relaxed;
+  state.round = null;
+  state.screen = 'start';
   render();
 }
 
