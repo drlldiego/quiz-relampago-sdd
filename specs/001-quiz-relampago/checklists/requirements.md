@@ -35,9 +35,9 @@
 - "Netlify" e "estática" aparecem apenas no campo Input (citação do pedido original) e no âmbito;
   as decisões técnicas ficam para o `plan.md`, governadas pela constituição.
 - Decisões tomadas por omissão (sem marcadores de clarificação), revisíveis em `/speckit-clarify`:
-  ecrã inicial com "Começar"; temporizador sem opção de
-  desativar (exceção de tempo essencial WCAG 2.2.1); temporizador continua em segundo plano.
+  ecrã inicial com "Começar"; temporizador continua em segundo plano.
 - Clarificações de 2026-12-13 integradas: pontuação com bónus por rapidez (FR-019) e ordem
   aleatória de perguntas e opções em cada ronda (FR-013); banco de 40 perguntas com 8 por
-  ronda (FR-001); avanço automático após 3 s com botão "Seguinte" (FR-009). Revalidação: 16/16
+  ronda (FR-001); avanço automático após 3 s com botão "Seguinte" (FR-009); "Modo sem pressa"
+  que desliga os limites de tempo, com 100 pontos fixos por certa (FR-020). Revalidação: 16/16
   continuam a passar.

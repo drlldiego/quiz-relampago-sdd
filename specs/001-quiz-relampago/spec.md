@@ -30,6 +30,9 @@ para Netlify."
 - Q: Depois do feedback de cada resposta, a pergunta seguinte deve aparecer quando o jogador
   carregar num botão, ou automaticamente ao fim de alguns segundos? → A: Avanço automático 3 s
   depois do feedback, com botão "Seguinte" para avançar mais cedo.
+- Q: Deve haver no ecrã inicial uma opção de acessibilidade para jogar com menos pressão de tempo
+  e, se sim, o que deve desligar? → A: Opção "Modo sem pressa": desliga o temporizador de 15 s e o
+  avanço automático; nesse modo cada resposta certa vale 100 pontos fixos, sem bónus de rapidez.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -115,6 +118,9 @@ ronda apenas com teclado e leitor de ecrã ativo.
    consegue fazê-lo sem rato e o foco está sempre visível e no conteúdo novo de cada ecrã.
 3. **Given** um leitor de ecrã ativo, **When** o utilizador responde ou o tempo acaba, **Then** o
    resultado ("Correto", "Incorreto" ou "Tempo esgotado") é anunciado.
+4. **Given** o ecrã inicial, **When** o utilizador ativa "Modo sem pressa" e carrega em "Começar",
+   **Then** as perguntas aparecem sem temporizador, o feedback fica visível até carregar em
+   "Seguinte" e cada resposta certa vale 100 pontos.
 
 ---
 
@@ -149,14 +155,15 @@ ronda apenas com teclado e leitor de ecrã ativo.
   3 ou 4 opções e exatamente uma opção correta, sem perguntas repetidas. Cada ronda tem 8
   perguntas.
 - **FR-002**: O sistema MUST mostrar um ecrã inicial com o nome do quiz, uma breve explicação das
-  regras (número de perguntas e 15 segundos por pergunta) e um botão "Começar"; o temporizador só
-  arranca depois de o utilizador carregar em "Começar".
+  regras (número de perguntas e 15 segundos por pergunta), a opção "Modo sem pressa" (desativada
+  por omissão) e um botão "Começar"; o temporizador só arranca depois de o utilizador carregar em
+  "Começar".
 - **FR-003**: O sistema MUST mostrar uma única pergunta de cada vez, com o respetivo enunciado e
   opções.
-- **FR-004**: O sistema MUST mostrar, para cada pergunta, um temporizador em contagem decrescente
+- **FR-004**: No modo normal, o sistema MUST mostrar, para cada pergunta, um temporizador em contagem decrescente
   que começa em 15 segundos e é visível em segundos inteiros, arredondados para cima (mostra 15
   no início e 1 durante o último segundo).
-- **FR-005**: Quando o temporizador chega a 0 sem resposta, o sistema MUST registar a pergunta como
+- **FR-005**: No modo normal, quando o temporizador chega a 0 sem resposta, o sistema MUST registar a pergunta como
   errada, bloquear as opções e mostrar a indicação "Tempo esgotado" com a opção correta destacada.
 - **FR-006**: O sistema MUST mostrar um indicador de progresso com a posição da pergunta atual e o
   total (formato "X/8"), podendo complementá-lo com uma barra de progresso.
@@ -165,16 +172,17 @@ ronda apenas com teclado e leitor de ecrã ativo.
   mostrar os pontos ganhos; quando incorreta, MUST destacar também a opção correta.
 - **FR-008**: A indicação de correto/incorreto/tempo esgotado MUST ser transmitida por texto e/ou
   ícone, além da cor.
-- **FR-009**: Após o feedback, o sistema MUST avançar automaticamente para a pergunta seguinte (ou
+- **FR-009**: No modo normal, após o feedback, o sistema MUST avançar automaticamente para a pergunta seguinte (ou
   para o ecrã final, após a última) 3 segundos depois de o feedback aparecer, e MUST disponibilizar
   durante esse período um botão "Seguinte" ("Ver resultado" na última pergunta) que avança de
   imediato. O tempo de feedback não afeta a pontuação.
 - **FR-010**: Cada pergunta MUST aceitar uma única resposta; escolhas posteriores são ignoradas.
 - **FR-011**: No fim da última pergunta, o sistema MUST mostrar um ecrã final com a pontuação
   total em pontos, o número de respostas certas e o total de perguntas (p. ex. "1240 pontos —
-  acertaste 6 de 8").
+  acertaste 6 de 8"); quando a ronda foi jogada em "Modo sem pressa", o ecrã final MUST indicá-lo.
 - **FR-012**: O ecrã final MUST ter um botão "Recomeçar" que inicia imediatamente uma nova ronda na
-  pergunta 1, com pontuação e progresso a zero.
+  pergunta 1, com pontuação e progresso a zero, mantendo o modo (normal ou sem pressa) da ronda
+  anterior.
 - **FR-013**: No início de cada ronda (incluindo após "Recomeçar"), o sistema MUST sortear
   aleatoriamente 8 perguntas diferentes do banco, por ordem aleatória, e baralhar a ordem das
   opções dentro de cada pergunta; o sorteio mantém-se até ao fim da ronda e nenhuma pergunta se
@@ -189,16 +197,20 @@ ronda apenas com teclado e leitor de ecrã ativo.
   o tempo restante MUST ser anunciado pelo menos quando faltarem 5 segundos.
 - **FR-018**: O sistema MUST NOT guardar progresso ou resultados entre sessões; recarregar a página
   volta ao ecrã inicial.
-- **FR-019**: Cada resposta certa MUST valer 100 pontos mais 10 pontos por cada segundo mostrado
+- **FR-019**: No modo normal, cada resposta certa MUST valer 100 pontos mais 10 pontos por cada segundo mostrado
   no temporizador no momento da resposta (entre 110 e 250 pontos); resposta errada ou tempo
   esgotado MUST valer 0 pontos. A pontuação total é a soma dos pontos de todas as perguntas.
+- **FR-020**: O "Modo sem pressa" MUST poder ser ativado no ecrã inicial e, quando ativo, MUST:
+  não mostrar nem aplicar o temporizador (nenhuma pergunta termina por tempo esgotado); não avançar
+  automaticamente após o feedback (só com "Seguinte"/"Ver resultado"); atribuir 100 pontos fixos
+  por resposta certa e 0 por errada (máximo 800 pontos). Todas as restantes regras mantêm-se.
 
 ### Key Entities
 
 - **Banco de perguntas**: as 40 perguntas disponíveis, das quais cada ronda sorteia 8.
 - **Pergunta**: enunciado, lista ordenada de 3 ou 4 opções e indicação de qual é a opção correta.
 - **Ronda**: as 8 perguntas sorteadas do banco e jogadas de uma vez, pela ordem sorteada
-  (perguntas e opções); guarda a pergunta atual, a resposta dada a cada pergunta (opção escolhida ou tempo esgotado, segundos mostrados no temporizador e
+  (perguntas e opções), num modo (normal ou sem pressa); guarda a pergunta atual, a resposta dada a cada pergunta (opção escolhida ou tempo esgotado, segundos mostrados no temporizador e
   pontos obtidos), o número de respostas certas e a pontuação total em pontos.
 
 ## Success Criteria *(mandatory)*
@@ -207,7 +219,7 @@ ronda apenas com teclado e leitor de ecrã ativo.
 
 - **SC-001**: Um utilizador novo começa a jogar em menos de 10 segundos após abrir a aplicação, sem
   instruções externas.
-- **SC-002**: Uma ronda de 8 perguntas pode ser completada em menos de 3 minutos (máximo teórico
+- **SC-002**: No modo normal, uma ronda de 8 perguntas pode ser completada em menos de 3 minutos (máximo teórico
   de 2 minutos de temporizador mais 24 segundos de feedback).
 - **SC-003**: Em 100% das perguntas, o feedback aparece em menos de 0,5 segundos após a escolha ou
   o fim do tempo.
@@ -229,16 +241,14 @@ ronda apenas com teclado e leitor de ecrã ativo.
   todas em português de Portugal, sobre cultura geral sem dependência de atualidade.
 - A ordem das perguntas e das opções é sorteada em cada ronda (FR-013), para que recomeçar não
   permita decorar a posição das respostas certas.
-- O avanço entre perguntas é automático ao fim de 3 segundos de feedback, com botão "Seguinte" para
-  avançar mais cedo (FR-009), para manter o ritmo "relâmpago". Tal como o temporizador, este
-  limite de tempo é tratado como parte essencial da mecânica (exceção de tempo essencial do
-  critério WCAG 2.2.1) e não pode ser desativado ou estendido; o resultado é anunciado a leitores
-  de ecrã logo que o feedback aparece. Esta limitação fica registada conforme o princípio IV da
-  constituição.
-- O temporizador de 15 segundos é parte essencial da mecânica "relâmpago"; por isso aplica-se a
-  exceção de "tempo essencial" do critério WCAG 2.2.1 e não existe opção para o desativar ou
-  estender. Esta limitação fica registada aqui, conforme exige a constituição (princípio IV).
-- A pontuação premeia a rapidez (FR-019); não há penalização por respostas erradas.
+- No modo normal há dois limites de tempo: 15 segundos por pergunta (FR-004) e avanço automático
+  ao fim de 3 segundos de feedback, com botão "Seguinte" para avançar mais cedo (FR-009), para
+  manter o ritmo "relâmpago". O "Modo sem pressa" (FR-020) desliga ambos, cumprindo o critério
+  WCAG 2.2.1 (o utilizador pode desativar os limites de tempo) e o princípio IV da constituição.
+- O "Modo sem pressa" só se escolhe no ecrã inicial; para mudar de modo, o utilizador recarrega a
+  página (volta ao ecrã inicial, FR-018). As pontuações dos dois modos não são comparáveis e o
+  ecrã final indica o modo.
+- No modo normal a pontuação premeia a rapidez (FR-019); não há penalização por respostas erradas.
 - A aplicação não precisa de funcionar offline nem de ser instalável.
 - Fora do âmbito: backend, contas ou login, rankings, guardar resultados entre sessões, várias
   categorias ou níveis de dificuldade, editor de perguntas.
