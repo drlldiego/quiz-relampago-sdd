@@ -16,6 +16,14 @@ interface atrativa e responsiva, toda em português de Portugal. Fora do âmbito
 rankings, persistência entre sessões, categorias/dificuldades, editor de perguntas. App estática
 para Netlify."
 
+## Clarifications
+
+### Session 2026-12-13
+
+- Q: Como devem ser calculados os pontos de cada resposta certa, tendo em conta a rapidez? → A:
+  100 pontos por resposta certa + 10 pontos por cada segundo que o temporizador mostra no momento
+  da resposta (máx. 250 por pergunta); errada ou tempo esgotado = 0 pontos.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Jogar uma ronda completa contra o relógio (Priority: P1)
@@ -36,7 +44,8 @@ uma deixada a esgotar o tempo) e confirmar feedback, progresso e temporizador em
 1. **Given** o ecrã inicial, **When** o utilizador carrega em "Começar", **Then** vê a pergunta 1
    com as suas opções, o progresso "1/N" e o temporizador a começar em 15 segundos.
 2. **Given** uma pergunta com tempo a decorrer, **When** o utilizador escolhe a opção correta,
-   **Then** o temporizador para, as opções ficam bloqueadas e é mostrada a indicação "Correto".
+   **Then** o temporizador para, as opções ficam bloqueadas e é mostrada a indicação "Correto"
+   com os pontos ganhos nessa pergunta (p. ex. "+190 pontos").
 3. **Given** uma pergunta com tempo a decorrer, **When** o utilizador escolhe uma opção errada,
    **Then** o temporizador para, as opções ficam bloqueadas, é mostrada a indicação "Incorreto" e a
    opção correta é destacada.
@@ -51,8 +60,9 @@ uma deixada a esgotar o tempo) e confirmar feedback, progresso e temporizador em
 
 ### User Story 2 - Ver a pontuação final e recomeçar (Priority: P2)
 
-Depois da última pergunta, o utilizador vê um ecrã final com quantas respostas acertou em relação
-ao total (p. ex. "Acertaste 6 de 8") e um botão "Recomeçar" que inicia uma nova ronda do zero.
+Depois da última pergunta, o utilizador vê um ecrã final com a pontuação em pontos (que premeia
+as respostas certas dadas mais depressa), quantas respostas acertou em relação ao total (p. ex.
+"Acertaste 6 de 8") e um botão "Recomeçar" que inicia uma nova ronda do zero.
 
 **Why this priority**: fecha o ciclo de jogo e dá o incentivo para voltar a jogar; depende da P1.
 
@@ -63,10 +73,14 @@ pontuação 0.
 **Acceptance Scenarios**:
 
 1. **Given** o feedback da última pergunta, **When** o utilizador carrega em "Ver resultado",
-   **Then** é mostrado o ecrã final com o número de respostas certas e o total de perguntas.
+   **Then** é mostrado o ecrã final com a pontuação total em pontos, o número de respostas certas e
+   o total de perguntas.
 2. **Given** uma ronda com 5 certas, 2 erradas e 1 por tempo esgotado em 8, **When** o ecrã final
    aparece, **Then** mostra 5 de 8.
-3. **Given** o ecrã final, **When** o utilizador carrega em "Recomeçar", **Then** começa uma nova
+3. **Given** uma ronda em que o utilizador acerta 2 perguntas, com o temporizador a mostrar 12 e 4
+   segundos no momento de cada resposta, e falha as restantes, **When** o ecrã final aparece,
+   **Then** mostra 360 pontos (220 + 140).
+4. **Given** o ecrã final, **When** o utilizador carrega em "Recomeçar", **Then** começa uma nova
    ronda na pergunta 1, com pontuação a 0, progresso "1/N" e temporizador em 15 segundos.
 
 ---
@@ -103,7 +117,10 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - O utilizador recarrega a página a meio da ronda: o jogo volta ao ecrã inicial; nada é guardado.
 - O utilizador carrega em "Recomeçar" várias vezes seguidas: só uma nova ronda é iniciada, sem
   temporizadores duplicados.
-- Pontuação 0 ou pontuação máxima: o ecrã final mostra corretamente "0 de N" e "N de N".
+- Pontuação 0 ou pontuação máxima: o ecrã final mostra corretamente "0 de N" com 0 pontos e "N de
+  N" com N × 250 pontos.
+- Resposta certa no último segundo (temporizador a mostrar 1): vale 110 pontos; a resposta conta
+  como dada a tempo, desde que o tempo ainda não tenha chegado a 0.
 - Pergunta ou opção com texto longo: o texto quebra linha sem sair do ecrã nem sobrepor elementos.
 - Utilizador com preferência por movimento reduzido: não há animações não essenciais.
 
@@ -119,21 +136,23 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - **FR-003**: O sistema MUST mostrar uma única pergunta de cada vez, com o respetivo enunciado e
   opções.
 - **FR-004**: O sistema MUST mostrar, para cada pergunta, um temporizador em contagem decrescente
-  que começa em 15 segundos e é visível em segundos inteiros.
+  que começa em 15 segundos e é visível em segundos inteiros, arredondados para cima (mostra 15
+  no início e 1 durante o último segundo).
 - **FR-005**: Quando o temporizador chega a 0 sem resposta, o sistema MUST registar a pergunta como
   errada, bloquear as opções e mostrar a indicação "Tempo esgotado" com a opção correta destacada.
 - **FR-006**: O sistema MUST mostrar um indicador de progresso com a posição da pergunta atual e o
   total (formato "X/N"), podendo complementá-lo com uma barra de progresso.
 - **FR-007**: Ao escolher uma opção, o sistema MUST parar o temporizador, bloquear as restantes
-  opções e mostrar de imediato se a resposta está correta ou incorreta; quando incorreta, MUST
-  destacar também a opção correta.
+  opções e mostrar de imediato se a resposta está correta ou incorreta; quando correta, MUST
+  mostrar os pontos ganhos; quando incorreta, MUST destacar também a opção correta.
 - **FR-008**: A indicação de correto/incorreto/tempo esgotado MUST ser transmitida por texto e/ou
   ícone, além da cor.
 - **FR-009**: Após o feedback, o sistema MUST disponibilizar um botão "Seguinte" (ou "Ver
   resultado" na última pergunta) e só avançar quando o utilizador o ativar.
 - **FR-010**: Cada pergunta MUST aceitar uma única resposta; escolhas posteriores são ignoradas.
-- **FR-011**: No fim da última pergunta, o sistema MUST mostrar um ecrã final com o número de
-  respostas certas e o total de perguntas (p. ex. "Acertaste 6 de 8").
+- **FR-011**: No fim da última pergunta, o sistema MUST mostrar um ecrã final com a pontuação
+  total em pontos, o número de respostas certas e o total de perguntas (p. ex. "1240 pontos —
+  acertaste 6 de 8").
 - **FR-012**: O ecrã final MUST ter um botão "Recomeçar" que inicia imediatamente uma nova ronda na
   pergunta 1, com pontuação e progresso a zero.
 - **FR-013**: As perguntas e opções MUST ser apresentadas sempre pela mesma ordem definida no
@@ -148,12 +167,16 @@ ronda apenas com teclado e leitor de ecrã ativo.
   o tempo restante MUST ser anunciado pelo menos quando faltarem 5 segundos.
 - **FR-018**: O sistema MUST NOT guardar progresso ou resultados entre sessões; recarregar a página
   volta ao ecrã inicial.
+- **FR-019**: Cada resposta certa MUST valer 100 pontos mais 10 pontos por cada segundo mostrado
+  no temporizador no momento da resposta (entre 110 e 250 pontos); resposta errada ou tempo
+  esgotado MUST valer 0 pontos. A pontuação total é a soma dos pontos de todas as perguntas.
 
 ### Key Entities
 
 - **Pergunta**: enunciado, lista ordenada de 3 ou 4 opções e indicação de qual é a opção correta.
 - **Ronda**: sequência de todas as perguntas jogadas de uma vez; guarda a pergunta atual, a resposta
-  dada a cada pergunta (opção escolhida ou tempo esgotado) e o número de respostas certas.
+  dada a cada pergunta (opção escolhida ou tempo esgotado, segundos mostrados no temporizador e
+  pontos obtidos), o número de respostas certas e a pontuação total em pontos.
 
 ## Success Criteria *(mandatory)*
 
@@ -165,8 +188,9 @@ ronda apenas com teclado e leitor de ecrã ativo.
   de 2 minutos de temporizador mais o tempo de leitura do feedback).
 - **SC-003**: Em 100% das perguntas, o feedback aparece em menos de 0,5 segundos após a escolha ou
   o fim do tempo.
-- **SC-004**: A pontuação final corresponde ao número real de respostas certas em 100% das rondas de
-  teste, incluindo casos com 0, todas certas e tempos esgotados.
+- **SC-004**: O número de respostas certas e a pontuação em pontos do ecrã final correspondem aos
+  valores calculados pela regra de pontuação em 100% das rondas de teste, incluindo casos com 0,
+  todas certas, respostas no último segundo e tempos esgotados.
 - **SC-005**: O temporizador nunca se desvia mais de 1 segundo do tempo real numa pergunta.
 - **SC-006**: Uma ronda completa é jogável sem scroll horizontal a 320px, 768px e 1280px de largura,
   e apenas com teclado.
@@ -187,7 +211,7 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - O temporizador de 15 segundos é parte essencial da mecânica "relâmpago"; por isso aplica-se a
   exceção de "tempo essencial" do critério WCAG 2.2.1 e não existe opção para o desativar ou
   estender. Esta limitação fica registada aqui, conforme exige a constituição (princípio IV).
-- A pontuação é apenas o número de respostas certas; não há pontos por rapidez.
+- A pontuação premeia a rapidez (FR-019); não há penalização por respostas erradas.
 - A aplicação não precisa de funcionar offline nem de ser instalável.
 - Fora do âmbito: backend, contas ou login, rankings, guardar resultados entre sessões, várias
   categorias ou níveis de dificuldade, editor de perguntas.
