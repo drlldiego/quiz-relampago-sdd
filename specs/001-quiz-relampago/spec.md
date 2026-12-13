@@ -1,0 +1,193 @@
+# Feature Specification: Quiz Relâmpago
+
+**Feature Branch**: `main` (diretório da feature: `specs/001-quiz-relampago`)
+
+**Created**: 2026-12-13
+
+**Status**: Draft
+
+**Input**: User description: "Quiz Relâmpago: uma aplicação web de quiz rápido de escolha múltipla,
+de página única, para um utilizador testar os seus conhecimentos de cultura geral de forma rápida e
+divertida, a partir do browser do computador ou do telemóvel. O utilizador responde a uma série de
+perguntas contra o relógio e, no fim, vê quantas acertou e pode voltar a jogar. Pelo menos 8
+perguntas com 3 a 4 opções, uma de cada vez, 15 segundos por pergunta (tempo esgotado conta como
+errada), indicador de progresso, feedback imediato, ecrã final com pontuação e botão 'Recomeçar',
+interface atrativa e responsiva, toda em português de Portugal. Fora do âmbito: backend, contas,
+rankings, persistência entre sessões, categorias/dificuldades, editor de perguntas. App estática
+para Netlify."
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Jogar uma ronda completa contra o relógio (Priority: P1)
+
+O utilizador abre o Quiz Relâmpago, carrega em "Começar" e responde às perguntas uma a uma. Cada
+pergunta mostra 3 ou 4 opções e um temporizador de 15 segundos em contagem decrescente. Ao escolher
+uma opção, vê de imediato se acertou ou errou e qual era a resposta certa, e avança para a pergunta
+seguinte quando quiser. Se o tempo acabar sem resposta, a pergunta conta como errada. Durante todo
+o jogo vê em que pergunta está (p. ex. "3/8").
+
+**Why this priority**: é o núcleo do produto; sem isto não existe quiz.
+
+**Independent Test**: abrir a aplicação, jogar todas as perguntas (algumas certas, algumas erradas,
+uma deixada a esgotar o tempo) e confirmar feedback, progresso e temporizador em cada uma.
+
+**Acceptance Scenarios**:
+
+1. **Given** o ecrã inicial, **When** o utilizador carrega em "Começar", **Then** vê a pergunta 1
+   com as suas opções, o progresso "1/N" e o temporizador a começar em 15 segundos.
+2. **Given** uma pergunta com tempo a decorrer, **When** o utilizador escolhe a opção correta,
+   **Then** o temporizador para, as opções ficam bloqueadas e é mostrada a indicação "Correto".
+3. **Given** uma pergunta com tempo a decorrer, **When** o utilizador escolhe uma opção errada,
+   **Then** o temporizador para, as opções ficam bloqueadas, é mostrada a indicação "Incorreto" e a
+   opção correta é destacada.
+4. **Given** uma pergunta sem resposta, **When** o temporizador chega a 0, **Then** as opções ficam
+   bloqueadas, é mostrada a indicação "Tempo esgotado", a opção correta é destacada e a pergunta
+   conta como errada.
+5. **Given** o feedback de uma pergunta que não é a última, **When** o utilizador carrega em
+   "Seguinte", **Then** é mostrada a pergunta seguinte com o progresso atualizado e o temporizador
+   reposto em 15 segundos.
+
+---
+
+### User Story 2 - Ver a pontuação final e recomeçar (Priority: P2)
+
+Depois da última pergunta, o utilizador vê um ecrã final com quantas respostas acertou em relação
+ao total (p. ex. "Acertaste 6 de 8") e um botão "Recomeçar" que inicia uma nova ronda do zero.
+
+**Why this priority**: fecha o ciclo de jogo e dá o incentivo para voltar a jogar; depende da P1.
+
+**Independent Test**: completar uma ronda com um número conhecido de respostas certas, confirmar a
+pontuação mostrada, carregar em "Recomeçar" e confirmar que a nova ronda começa na pergunta 1 com
+pontuação 0.
+
+**Acceptance Scenarios**:
+
+1. **Given** o feedback da última pergunta, **When** o utilizador carrega em "Ver resultado",
+   **Then** é mostrado o ecrã final com o número de respostas certas e o total de perguntas.
+2. **Given** uma ronda com 5 certas, 2 erradas e 1 por tempo esgotado em 8, **When** o ecrã final
+   aparece, **Then** mostra 5 de 8.
+3. **Given** o ecrã final, **When** o utilizador carrega em "Recomeçar", **Then** começa uma nova
+   ronda na pergunta 1, com pontuação a 0, progresso "1/N" e temporizador em 15 segundos.
+
+---
+
+### User Story 3 - Jogar confortavelmente no telemóvel e com tecnologias de apoio (Priority: P3)
+
+O utilizador joga no telemóvel ou no computador, com rato, toque ou apenas teclado, ou com leitor
+de ecrã, e consegue completar a ronda sem dificuldades de leitura, toque ou navegação.
+
+**Why this priority**: amplia quem consegue jogar e é exigido pela constituição; o jogo já tem valor
+sem isto, mas não é aceitável publicá-lo sem cumprir estes requisitos.
+
+**Independent Test**: jogar uma ronda completa num ecrã de 320px de largura, noutra a 1280px, e uma
+ronda apenas com teclado e leitor de ecrã ativo.
+
+**Acceptance Scenarios**:
+
+1. **Given** um ecrã com 320px de largura, **When** o utilizador joga uma ronda, **Then** todo o
+   conteúdo é visível e utilizável sem scroll horizontal e as opções são fáceis de tocar.
+2. **Given** apenas o teclado, **When** o utilizador joga uma ronda completa e recomeça, **Then**
+   consegue fazê-lo sem rato e o foco está sempre visível e no conteúdo novo de cada ecrã.
+3. **Given** um leitor de ecrã ativo, **When** o utilizador responde ou o tempo acaba, **Then** o
+   resultado ("Correto", "Incorreto" ou "Tempo esgotado") é anunciado.
+
+---
+
+### Edge Cases
+
+- O utilizador clica/toca duas vezes ou em duas opções rapidamente: só a primeira escolha conta.
+- O utilizador escolhe uma opção no mesmo instante em que o tempo acaba: prevalece o primeiro
+  evento registado; nunca se contam as duas coisas.
+- O utilizador muda de separador ou minimiza o browser: o temporizador continua a contar com base
+  no tempo real decorrido (não pausa nem ganha tempo extra).
+- O utilizador recarrega a página a meio da ronda: o jogo volta ao ecrã inicial; nada é guardado.
+- O utilizador carrega em "Recomeçar" várias vezes seguidas: só uma nova ronda é iniciada, sem
+  temporizadores duplicados.
+- Pontuação 0 ou pontuação máxima: o ecrã final mostra corretamente "0 de N" e "N de N".
+- Pergunta ou opção com texto longo: o texto quebra linha sem sair do ecrã nem sobrepor elementos.
+- Utilizador com preferência por movimento reduzido: não há animações não essenciais.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: O sistema MUST incluir um conjunto fixo de pelo menos 8 perguntas de cultura geral,
+  cada uma com 3 ou 4 opções e exatamente uma opção correta.
+- **FR-002**: O sistema MUST mostrar um ecrã inicial com o nome do quiz, uma breve explicação das
+  regras (número de perguntas e 15 segundos por pergunta) e um botão "Começar"; o temporizador só
+  arranca depois de o utilizador carregar em "Começar".
+- **FR-003**: O sistema MUST mostrar uma única pergunta de cada vez, com o respetivo enunciado e
+  opções.
+- **FR-004**: O sistema MUST mostrar, para cada pergunta, um temporizador em contagem decrescente
+  que começa em 15 segundos e é visível em segundos inteiros.
+- **FR-005**: Quando o temporizador chega a 0 sem resposta, o sistema MUST registar a pergunta como
+  errada, bloquear as opções e mostrar a indicação "Tempo esgotado" com a opção correta destacada.
+- **FR-006**: O sistema MUST mostrar um indicador de progresso com a posição da pergunta atual e o
+  total (formato "X/N"), podendo complementá-lo com uma barra de progresso.
+- **FR-007**: Ao escolher uma opção, o sistema MUST parar o temporizador, bloquear as restantes
+  opções e mostrar de imediato se a resposta está correta ou incorreta; quando incorreta, MUST
+  destacar também a opção correta.
+- **FR-008**: A indicação de correto/incorreto/tempo esgotado MUST ser transmitida por texto e/ou
+  ícone, além da cor.
+- **FR-009**: Após o feedback, o sistema MUST disponibilizar um botão "Seguinte" (ou "Ver
+  resultado" na última pergunta) e só avançar quando o utilizador o ativar.
+- **FR-010**: Cada pergunta MUST aceitar uma única resposta; escolhas posteriores são ignoradas.
+- **FR-011**: No fim da última pergunta, o sistema MUST mostrar um ecrã final com o número de
+  respostas certas e o total de perguntas (p. ex. "Acertaste 6 de 8").
+- **FR-012**: O ecrã final MUST ter um botão "Recomeçar" que inicia imediatamente uma nova ronda na
+  pergunta 1, com pontuação e progresso a zero.
+- **FR-013**: As perguntas e opções MUST ser apresentadas sempre pela mesma ordem definida no
+  conjunto de perguntas.
+- **FR-014**: Toda a interface (textos, botões, mensagens e anúncios para leitores de ecrã) MUST
+  estar em português de Portugal.
+- **FR-015**: A interface MUST ser utilizável em ecrãs de 320px a 1920px de largura sem scroll
+  horizontal, com opções de resposta tocáveis com o dedo.
+- **FR-016**: Todo o fluxo (começar, responder, avançar, recomeçar) MUST ser operável apenas com
+  teclado, com foco visível, e o foco MUST passar para o conteúdo novo a cada mudança de ecrã.
+- **FR-017**: O resultado de cada resposta e o fim do tempo MUST ser anunciados a leitores de ecrã;
+  o tempo restante MUST ser anunciado pelo menos quando faltarem 5 segundos.
+- **FR-018**: O sistema MUST NOT guardar progresso ou resultados entre sessões; recarregar a página
+  volta ao ecrã inicial.
+
+### Key Entities
+
+- **Pergunta**: enunciado, lista ordenada de 3 ou 4 opções e indicação de qual é a opção correta.
+- **Ronda**: sequência de todas as perguntas jogadas de uma vez; guarda a pergunta atual, a resposta
+  dada a cada pergunta (opção escolhida ou tempo esgotado) e o número de respostas certas.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Um utilizador novo começa a jogar em menos de 10 segundos após abrir a aplicação, sem
+  instruções externas.
+- **SC-002**: Uma ronda de 8 perguntas pode ser completada em menos de 3 minutos (máximo teórico
+  de 2 minutos de temporizador mais o tempo de leitura do feedback).
+- **SC-003**: Em 100% das perguntas, o feedback aparece em menos de 0,5 segundos após a escolha ou
+  o fim do tempo.
+- **SC-004**: A pontuação final corresponde ao número real de respostas certas em 100% das rondas de
+  teste, incluindo casos com 0, todas certas e tempos esgotados.
+- **SC-005**: O temporizador nunca se desvia mais de 1 segundo do tempo real numa pergunta.
+- **SC-006**: Uma ronda completa é jogável sem scroll horizontal a 320px, 768px e 1280px de largura,
+  e apenas com teclado.
+- **SC-007**: A aplicação não apresenta violações críticas ou graves numa verificação automática de
+  acessibilidade.
+- **SC-008**: A aplicação abre e fica pronta a jogar em menos de 2 segundos numa ligação móvel
+  típica (4G).
+
+## Assumptions
+
+- Há um único jogador por sessão; não existe modo multijogador nem identificação do utilizador.
+- O conjunto de perguntas é fixo e editado diretamente nos ficheiros do projeto; com 8 perguntas
+  iniciais, todas em português de Portugal, sobre cultura geral sem dependência de atualidade.
+- A ordem das perguntas e das opções é fixa (sem baralhar), para manter o âmbito simples; baralhar
+  pode ser acrescentado numa feature futura.
+- O avanço entre perguntas é feito pelo utilizador (botão "Seguinte") em vez de automático, para
+  dar tempo de ler o feedback e cumprir boas práticas de acessibilidade.
+- O temporizador de 15 segundos é parte essencial da mecânica "relâmpago"; por isso aplica-se a
+  exceção de "tempo essencial" do critério WCAG 2.2.1 e não existe opção para o desativar ou
+  estender. Esta limitação fica registada aqui, conforme exige a constituição (princípio IV).
+- A pontuação é apenas o número de respostas certas; não há pontos por rapidez.
+- A aplicação não precisa de funcionar offline nem de ser instalável.
+- Fora do âmbito: backend, contas ou login, rankings, guardar resultados entre sessões, várias
+  categorias ou níveis de dificuldade, editor de perguntas.
