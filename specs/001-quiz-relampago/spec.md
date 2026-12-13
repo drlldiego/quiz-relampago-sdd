@@ -23,6 +23,8 @@ para Netlify."
 - Q: Como devem ser calculados os pontos de cada resposta certa, tendo em conta a rapidez? → A:
   100 pontos por resposta certa + 10 pontos por cada segundo que o temporizador mostra no momento
   da resposta (máx. 250 por pergunta); errada ou tempo esgotado = 0 pontos.
+- Q: As perguntas e as opções devem aparecer sempre pela mesma ordem, ou ser baralhadas em cada
+  ronda? → A: Baralhar a ordem das perguntas e das opções dentro de cada pergunta, em cada ronda.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -81,7 +83,8 @@ pontuação 0.
    segundos no momento de cada resposta, e falha as restantes, **When** o ecrã final aparece,
    **Then** mostra 360 pontos (220 + 140).
 4. **Given** o ecrã final, **When** o utilizador carrega em "Recomeçar", **Then** começa uma nova
-   ronda na pergunta 1, com pontuação a 0, progresso "1/N" e temporizador em 15 segundos.
+   ronda na pergunta 1, com pontuação a 0, progresso "1/N", temporizador em 15 segundos e nova
+   ordem aleatória de perguntas e opções.
 
 ---
 
@@ -122,6 +125,8 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - Resposta certa no último segundo (temporizador a mostrar 1): vale 110 pontos; a resposta conta
   como dada a tempo, desde que o tempo ainda não tenha chegado a 0.
 - Pergunta ou opção com texto longo: o texto quebra linha sem sair do ecrã nem sobrepor elementos.
+- Baralhar resulta, por acaso, na mesma ordem da ronda anterior: é aceitável; não se exige que
+  cada ronda seja diferente da anterior, apenas que a ordem seja sorteada de novo.
 - Utilizador com preferência por movimento reduzido: não há animações não essenciais.
 
 ## Requirements *(mandatory)*
@@ -155,8 +160,9 @@ ronda apenas com teclado e leitor de ecrã ativo.
   acertaste 6 de 8").
 - **FR-012**: O ecrã final MUST ter um botão "Recomeçar" que inicia imediatamente uma nova ronda na
   pergunta 1, com pontuação e progresso a zero.
-- **FR-013**: As perguntas e opções MUST ser apresentadas sempre pela mesma ordem definida no
-  conjunto de perguntas.
+- **FR-013**: No início de cada ronda (incluindo após "Recomeçar"), o sistema MUST baralhar
+  aleatoriamente a ordem das perguntas e, dentro de cada pergunta, a ordem das opções; a ordem
+  sorteada mantém-se até ao fim da ronda e todas as perguntas aparecem exatamente uma vez.
 - **FR-014**: Toda a interface (textos, botões, mensagens e anúncios para leitores de ecrã) MUST
   estar em português de Portugal.
 - **FR-015**: A interface MUST ser utilizável em ecrãs de 320px a 1920px de largura sem scroll
@@ -174,7 +180,8 @@ ronda apenas com teclado e leitor de ecrã ativo.
 ### Key Entities
 
 - **Pergunta**: enunciado, lista ordenada de 3 ou 4 opções e indicação de qual é a opção correta.
-- **Ronda**: sequência de todas as perguntas jogadas de uma vez; guarda a pergunta atual, a resposta
+- **Ronda**: sequência de todas as perguntas jogadas de uma vez, pela ordem sorteada (perguntas e
+  opções); guarda a pergunta atual, a resposta
   dada a cada pergunta (opção escolhida ou tempo esgotado, segundos mostrados no temporizador e
   pontos obtidos), o número de respostas certas e a pontuação total em pontos.
 
@@ -204,8 +211,8 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - Há um único jogador por sessão; não existe modo multijogador nem identificação do utilizador.
 - O conjunto de perguntas é fixo e editado diretamente nos ficheiros do projeto; com 8 perguntas
   iniciais, todas em português de Portugal, sobre cultura geral sem dependência de atualidade.
-- A ordem das perguntas e das opções é fixa (sem baralhar), para manter o âmbito simples; baralhar
-  pode ser acrescentado numa feature futura.
+- A ordem das perguntas e das opções é sorteada em cada ronda (FR-013), para que recomeçar não
+  permita decorar a posição das respostas certas.
 - O avanço entre perguntas é feito pelo utilizador (botão "Seguinte") em vez de automático, para
   dar tempo de ler o feedback e cumprir boas práticas de acessibilidade.
 - O temporizador de 15 segundos é parte essencial da mecânica "relâmpago"; por isso aplica-se a

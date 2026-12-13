@@ -35,5 +35,7 @@
 - "Netlify" e "estática" aparecem apenas no campo Input (citação do pedido original) e no âmbito;
   as decisões técnicas ficam para o `plan.md`, governadas pela constituição.
 - Decisões tomadas por omissão (sem marcadores de clarificação), revisíveis em `/speckit-clarify`:
-  ecrã inicial com "Começar"; avanço manual com "Seguinte"; ordem fixa; temporizador sem opção de
+  ecrã inicial com "Começar"; avanço manual com "Seguinte"; temporizador sem opção de
   desativar (exceção de tempo essencial WCAG 2.2.1); temporizador continua em segundo plano.
+- Clarificações de 2026-12-13 integradas: pontuação com bónus por rapidez (FR-019) e ordem
+  aleatória de perguntas e opções em cada ronda (FR-013). Revalidação: 16/16 continuam a passar.
