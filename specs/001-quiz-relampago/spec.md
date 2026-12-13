@@ -25,6 +25,8 @@ para Netlify."
   da resposta (máx. 250 por pergunta); errada ou tempo esgotado = 0 pontos.
 - Q: As perguntas e as opções devem aparecer sempre pela mesma ordem, ou ser baralhadas em cada
   ronda? → A: Baralhar a ordem das perguntas e das opções dentro de cada pergunta, em cada ronda.
+- Q: Cada ronda deve usar todas as perguntas do banco, ou o banco deve ser maior e cada ronda
+  sortear só algumas? → A: Banco de 40 perguntas; cada ronda sorteia 8 perguntas diferentes.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -44,7 +46,7 @@ uma deixada a esgotar o tempo) e confirmar feedback, progresso e temporizador em
 **Acceptance Scenarios**:
 
 1. **Given** o ecrã inicial, **When** o utilizador carrega em "Começar", **Then** vê a pergunta 1
-   com as suas opções, o progresso "1/N" e o temporizador a começar em 15 segundos.
+   com as suas opções, o progresso "1/8" e o temporizador a começar em 15 segundos.
 2. **Given** uma pergunta com tempo a decorrer, **When** o utilizador escolhe a opção correta,
    **Then** o temporizador para, as opções ficam bloqueadas e é mostrada a indicação "Correto"
    com os pontos ganhos nessa pergunta (p. ex. "+190 pontos").
@@ -83,7 +85,7 @@ pontuação 0.
    segundos no momento de cada resposta, e falha as restantes, **When** o ecrã final aparece,
    **Then** mostra 360 pontos (220 + 140).
 4. **Given** o ecrã final, **When** o utilizador carrega em "Recomeçar", **Then** começa uma nova
-   ronda na pergunta 1, com pontuação a 0, progresso "1/N", temporizador em 15 segundos e nova
+   ronda na pergunta 1, com pontuação a 0, progresso "1/8", temporizador em 15 segundos e nova
    ordem aleatória de perguntas e opções.
 
 ---
@@ -120,11 +122,13 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - O utilizador recarrega a página a meio da ronda: o jogo volta ao ecrã inicial; nada é guardado.
 - O utilizador carrega em "Recomeçar" várias vezes seguidas: só uma nova ronda é iniciada, sem
   temporizadores duplicados.
-- Pontuação 0 ou pontuação máxima: o ecrã final mostra corretamente "0 de N" com 0 pontos e "N de
-  N" com N × 250 pontos.
+- Pontuação 0 ou pontuação máxima: o ecrã final mostra corretamente "0 de 8" com 0 pontos e "8 de
+  8" com 2000 pontos.
 - Resposta certa no último segundo (temporizador a mostrar 1): vale 110 pontos; a resposta conta
   como dada a tempo, desde que o tempo ainda não tenha chegado a 0.
 - Pergunta ou opção com texto longo: o texto quebra linha sem sair do ecrã nem sobrepor elementos.
+- Rondas consecutivas podem repetir algumas perguntas (o sorteio é independente entre rondas);
+  dentro da mesma ronda, nunca.
 - Baralhar resulta, por acaso, na mesma ordem da ronda anterior: é aceitável; não se exige que
   cada ronda seja diferente da anterior, apenas que a ordem seja sorteada de novo.
 - Utilizador com preferência por movimento reduzido: não há animações não essenciais.
@@ -133,8 +137,9 @@ ronda apenas com teclado e leitor de ecrã ativo.
 
 ### Functional Requirements
 
-- **FR-001**: O sistema MUST incluir um conjunto fixo de pelo menos 8 perguntas de cultura geral,
-  cada uma com 3 ou 4 opções e exatamente uma opção correta.
+- **FR-001**: O sistema MUST incluir um banco fixo de 40 perguntas de cultura geral, cada uma com
+  3 ou 4 opções e exatamente uma opção correta, sem perguntas repetidas. Cada ronda tem 8
+  perguntas.
 - **FR-002**: O sistema MUST mostrar um ecrã inicial com o nome do quiz, uma breve explicação das
   regras (número de perguntas e 15 segundos por pergunta) e um botão "Começar"; o temporizador só
   arranca depois de o utilizador carregar em "Começar".
@@ -146,7 +151,7 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - **FR-005**: Quando o temporizador chega a 0 sem resposta, o sistema MUST registar a pergunta como
   errada, bloquear as opções e mostrar a indicação "Tempo esgotado" com a opção correta destacada.
 - **FR-006**: O sistema MUST mostrar um indicador de progresso com a posição da pergunta atual e o
-  total (formato "X/N"), podendo complementá-lo com uma barra de progresso.
+  total (formato "X/8"), podendo complementá-lo com uma barra de progresso.
 - **FR-007**: Ao escolher uma opção, o sistema MUST parar o temporizador, bloquear as restantes
   opções e mostrar de imediato se a resposta está correta ou incorreta; quando correta, MUST
   mostrar os pontos ganhos; quando incorreta, MUST destacar também a opção correta.
@@ -160,9 +165,10 @@ ronda apenas com teclado e leitor de ecrã ativo.
   acertaste 6 de 8").
 - **FR-012**: O ecrã final MUST ter um botão "Recomeçar" que inicia imediatamente uma nova ronda na
   pergunta 1, com pontuação e progresso a zero.
-- **FR-013**: No início de cada ronda (incluindo após "Recomeçar"), o sistema MUST baralhar
-  aleatoriamente a ordem das perguntas e, dentro de cada pergunta, a ordem das opções; a ordem
-  sorteada mantém-se até ao fim da ronda e todas as perguntas aparecem exatamente uma vez.
+- **FR-013**: No início de cada ronda (incluindo após "Recomeçar"), o sistema MUST sortear
+  aleatoriamente 8 perguntas diferentes do banco, por ordem aleatória, e baralhar a ordem das
+  opções dentro de cada pergunta; o sorteio mantém-se até ao fim da ronda e nenhuma pergunta se
+  repete dentro da mesma ronda.
 - **FR-014**: Toda a interface (textos, botões, mensagens e anúncios para leitores de ecrã) MUST
   estar em português de Portugal.
 - **FR-015**: A interface MUST ser utilizável em ecrãs de 320px a 1920px de largura sem scroll
@@ -179,10 +185,10 @@ ronda apenas com teclado e leitor de ecrã ativo.
 
 ### Key Entities
 
+- **Banco de perguntas**: as 40 perguntas disponíveis, das quais cada ronda sorteia 8.
 - **Pergunta**: enunciado, lista ordenada de 3 ou 4 opções e indicação de qual é a opção correta.
-- **Ronda**: sequência de todas as perguntas jogadas de uma vez, pela ordem sorteada (perguntas e
-  opções); guarda a pergunta atual, a resposta
-  dada a cada pergunta (opção escolhida ou tempo esgotado, segundos mostrados no temporizador e
+- **Ronda**: as 8 perguntas sorteadas do banco e jogadas de uma vez, pela ordem sorteada
+  (perguntas e opções); guarda a pergunta atual, a resposta dada a cada pergunta (opção escolhida ou tempo esgotado, segundos mostrados no temporizador e
   pontos obtidos), o número de respostas certas e a pontuação total em pontos.
 
 ## Success Criteria *(mandatory)*
@@ -209,8 +215,8 @@ ronda apenas com teclado e leitor de ecrã ativo.
 ## Assumptions
 
 - Há um único jogador por sessão; não existe modo multijogador nem identificação do utilizador.
-- O conjunto de perguntas é fixo e editado diretamente nos ficheiros do projeto; com 8 perguntas
-  iniciais, todas em português de Portugal, sobre cultura geral sem dependência de atualidade.
+- O banco de perguntas é fixo e editado diretamente nos ficheiros do projeto; tem 40 perguntas,
+  todas em português de Portugal, sobre cultura geral sem dependência de atualidade.
 - A ordem das perguntas e das opções é sorteada em cada ronda (FR-013), para que recomeçar não
   permita decorar a posição das respostas certas.
 - O avanço entre perguntas é feito pelo utilizador (botão "Seguinte") em vez de automático, para
