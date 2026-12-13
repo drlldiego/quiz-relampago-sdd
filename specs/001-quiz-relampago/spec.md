@@ -27,6 +27,9 @@ para Netlify."
   ronda? → A: Baralhar a ordem das perguntas e das opções dentro de cada pergunta, em cada ronda.
 - Q: Cada ronda deve usar todas as perguntas do banco, ou o banco deve ser maior e cada ronda
   sortear só algumas? → A: Banco de 40 perguntas; cada ronda sorteia 8 perguntas diferentes.
+- Q: Depois do feedback de cada resposta, a pergunta seguinte deve aparecer quando o jogador
+  carregar num botão, ou automaticamente ao fim de alguns segundos? → A: Avanço automático 3 s
+  depois do feedback, com botão "Seguinte" para avançar mais cedo.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -34,8 +37,8 @@ para Netlify."
 
 O utilizador abre o Quiz Relâmpago, carrega em "Começar" e responde às perguntas uma a uma. Cada
 pergunta mostra 3 ou 4 opções e um temporizador de 15 segundos em contagem decrescente. Ao escolher
-uma opção, vê de imediato se acertou ou errou e qual era a resposta certa, e avança para a pergunta
-seguinte quando quiser. Se o tempo acabar sem resposta, a pergunta conta como errada. Durante todo
+uma opção, vê de imediato se acertou ou errou e qual era a resposta certa, e passa à pergunta
+seguinte automaticamente ao fim de 3 segundos ou antes, se carregar em "Seguinte". Se o tempo acabar sem resposta, a pergunta conta como errada. Durante todo
 o jogo vê em que pergunta está (p. ex. "3/8").
 
 **Why this priority**: é o núcleo do produto; sem isto não existe quiz.
@@ -59,6 +62,9 @@ uma deixada a esgotar o tempo) e confirmar feedback, progresso e temporizador em
 5. **Given** o feedback de uma pergunta que não é a última, **When** o utilizador carrega em
    "Seguinte", **Then** é mostrada a pergunta seguinte com o progresso atualizado e o temporizador
    reposto em 15 segundos.
+6. **Given** o feedback de uma pergunta que não é a última, **When** passam 3 segundos sem o
+   utilizador carregar em "Seguinte", **Then** a pergunta seguinte é mostrada automaticamente, tal
+   como no cenário anterior.
 
 ---
 
@@ -76,8 +82,8 @@ pontuação 0.
 
 **Acceptance Scenarios**:
 
-1. **Given** o feedback da última pergunta, **When** o utilizador carrega em "Ver resultado",
-   **Then** é mostrado o ecrã final com a pontuação total em pontos, o número de respostas certas e
+1. **Given** o feedback da última pergunta, **When** o utilizador carrega em "Ver resultado" ou
+   passam 3 segundos, **Then** é mostrado o ecrã final com a pontuação total em pontos, o número de respostas certas e
    o total de perguntas.
 2. **Given** uma ronda com 5 certas, 2 erradas e 1 por tempo esgotado em 8, **When** o ecrã final
    aparece, **Then** mostra 5 de 8.
@@ -120,6 +126,8 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - O utilizador muda de separador ou minimiza o browser: o temporizador continua a contar com base
   no tempo real decorrido (não pausa nem ganha tempo extra).
 - O utilizador recarrega a página a meio da ronda: o jogo volta ao ecrã inicial; nada é guardado.
+- O utilizador carrega em "Seguinte" no mesmo instante em que terminam os 3 segundos de feedback:
+  avança apenas uma pergunta.
 - O utilizador carrega em "Recomeçar" várias vezes seguidas: só uma nova ronda é iniciada, sem
   temporizadores duplicados.
 - Pontuação 0 ou pontuação máxima: o ecrã final mostra corretamente "0 de 8" com 0 pontos e "8 de
@@ -157,8 +165,10 @@ ronda apenas com teclado e leitor de ecrã ativo.
   mostrar os pontos ganhos; quando incorreta, MUST destacar também a opção correta.
 - **FR-008**: A indicação de correto/incorreto/tempo esgotado MUST ser transmitida por texto e/ou
   ícone, além da cor.
-- **FR-009**: Após o feedback, o sistema MUST disponibilizar um botão "Seguinte" (ou "Ver
-  resultado" na última pergunta) e só avançar quando o utilizador o ativar.
+- **FR-009**: Após o feedback, o sistema MUST avançar automaticamente para a pergunta seguinte (ou
+  para o ecrã final, após a última) 3 segundos depois de o feedback aparecer, e MUST disponibilizar
+  durante esse período um botão "Seguinte" ("Ver resultado" na última pergunta) que avança de
+  imediato. O tempo de feedback não afeta a pontuação.
 - **FR-010**: Cada pergunta MUST aceitar uma única resposta; escolhas posteriores são ignoradas.
 - **FR-011**: No fim da última pergunta, o sistema MUST mostrar um ecrã final com a pontuação
   total em pontos, o número de respostas certas e o total de perguntas (p. ex. "1240 pontos —
@@ -198,7 +208,7 @@ ronda apenas com teclado e leitor de ecrã ativo.
 - **SC-001**: Um utilizador novo começa a jogar em menos de 10 segundos após abrir a aplicação, sem
   instruções externas.
 - **SC-002**: Uma ronda de 8 perguntas pode ser completada em menos de 3 minutos (máximo teórico
-  de 2 minutos de temporizador mais o tempo de leitura do feedback).
+  de 2 minutos de temporizador mais 24 segundos de feedback).
 - **SC-003**: Em 100% das perguntas, o feedback aparece em menos de 0,5 segundos após a escolha ou
   o fim do tempo.
 - **SC-004**: O número de respostas certas e a pontuação em pontos do ecrã final correspondem aos
@@ -219,8 +229,12 @@ ronda apenas com teclado e leitor de ecrã ativo.
   todas em português de Portugal, sobre cultura geral sem dependência de atualidade.
 - A ordem das perguntas e das opções é sorteada em cada ronda (FR-013), para que recomeçar não
   permita decorar a posição das respostas certas.
-- O avanço entre perguntas é feito pelo utilizador (botão "Seguinte") em vez de automático, para
-  dar tempo de ler o feedback e cumprir boas práticas de acessibilidade.
+- O avanço entre perguntas é automático ao fim de 3 segundos de feedback, com botão "Seguinte" para
+  avançar mais cedo (FR-009), para manter o ritmo "relâmpago". Tal como o temporizador, este
+  limite de tempo é tratado como parte essencial da mecânica (exceção de tempo essencial do
+  critério WCAG 2.2.1) e não pode ser desativado ou estendido; o resultado é anunciado a leitores
+  de ecrã logo que o feedback aparece. Esta limitação fica registada conforme o princípio IV da
+  constituição.
 - O temporizador de 15 segundos é parte essencial da mecânica "relâmpago"; por isso aplica-se a
   exceção de "tempo essencial" do critério WCAG 2.2.1 e não existe opção para o desativar ou
   estender. Esta limitação fica registada aqui, conforme exige a constituição (princípio IV).
